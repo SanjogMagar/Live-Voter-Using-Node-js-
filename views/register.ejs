@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <style>
+        body { font-family: Arial; max-width: 600px; margin: 50px auto; padding: 20px; }
+        input, textarea { width: 100%; padding: 12px; margin: 10px 0; box-sizing: border-box; }
+        button { padding: 12px 24px; background: #007bff; color: white; border: none; cursor: pointer; }
+        video { border: 2px solid #ddd; margin: 10px 0; border-radius: 8px; }
+        .message { color: red; background: #ffe6e6; padding: 10px; border-radius: 5px; }
+        label { font-weight: bold; display: block; margin: 10px 0 5px; }
+    </style>
+</head>
+<body>
+    <h2>📝 Complete Registration</h2>
+    
+    <% if (message) { %>
+        <div class="message"><%= message %></div>
+    <% } %>
+
+    <form method="POST" action="/register" enctype="multipart/form-data">
+        <label>Full Name:</label>
+        <input type="text" name="name" placeholder="Enter full name" required>
+        
+        <label>Username:</label>
+        <input type="text" name="username" placeholder="Choose username" required>
+        
+        <label>Aadhaar Number:</label>
+        <input type="text" name="aadhaarNumber" placeholder="12-digit Aadhaar" required>
+        
+        <label>Email:</label>
+        <input type="email" name="email" placeholder="your@email.com" required>
+        
+        <label>Date of Birth:</label>
+        <input type="date" name="dob" required>
+        
+        <label>Age:</label>
+        <input type="number" name="age" placeholder="Your age" min="1" max="120" required>
+        
+        <label>Address:</label>
+        <textarea name="address" rows="3" placeholder="Full address" required></textarea>
+        
+        <label>Password:</label>
+        <input type="password" name="password" placeholder="Choose password" required>
+
+        <label>Aadhaar Document:</label>
+        <input type="file" name="aadhaarImage" accept="image/*">
+        
+        <label>Profile Picture:</label>
+        <input type="file" name="profilePic" accept="image/*">
+
+        <label>Live Camera Photo:</label>
+        <video id="camera" width="320" height="240" autoplay muted></video>
+        <canvas id="canvas" style="display:none;"></canvas>
+        <input type="hidden" name="liveCameraPic" id="livePicData">
+        <button type="button" onclick="capturePhoto()" style="background:#28a745;">📸 Capture Photo</button>
+
+        <br><button type="submit">✅ Register Now</button>
+    </form>
+
+    <script>
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then(stream => document.getElementById('camera').srcObject = stream)
+            .catch(err => alert('Camera access denied'));
+
+        function capturePhoto() {
+            const canvas = document.getElementById('canvas');
+            const video = document.getElementById('camera');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            canvas.getContext('2d').drawImage(video, 0, 0);
+            document.getElementById('livePicData').value = canvas.toDataURL('image/jpeg', 0.8);
+            alert('✅ Photo captured!');
+        }
+    </script>
+</body>
+</html>

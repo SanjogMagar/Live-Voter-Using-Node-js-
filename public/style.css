@@ -1,0 +1,12 @@
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding-top: 50px;
+}
+input {
+    padding: 10px;
+    margin: 5px;
+}
+button {
+    padding: 10px 20px;
+}

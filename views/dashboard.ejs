@@ -1,0 +1,42 @@
+<div style="background:#f8f9fa; padding:20px; border-radius:10px;">
+    <h3>🖼️ Photos</h3>
+
+    <!-- PROFILE PIC -->
+    <% if (user.profilePic) { %>
+        <div style="margin-bottom:15px;">
+            <img src="/download/image/profile" 
+                 style="max-width:150px; border-radius:10px; margin:5px;" 
+                 alt="Profile">
+            <br>
+            <a href="/download/image/profile" style="color:#007bff;">
+                ⬇️ Download Profile
+            </a>
+        </div>
+    <% } %>
+
+    <!-- AADHAAR IMAGE -->
+    <% if (user.aadhaarImage) { %>
+        <div style="margin-bottom:15px;">
+            <img src="/download/image/aadhaar" 
+                 style="max-width:200px; border-radius:10px; margin:5px;" 
+                 alt="Aadhaar">
+            <br>
+            <a href="/download/image/aadhaar" style="color:#007bff;">
+                ⬇️ Download Aadhaar
+            </a>
+        </div>
+    <% } %>
+
+    <!-- LIVE CAMERA IMAGE (BASE64) -->
+    <% if (user.liveCameraPic) { %>
+        <div style="margin-bottom:15px;">
+            <img src="<%= user.liveCameraPic %>" 
+                 style="max-width:150px; border-radius:10px; margin:5px;" 
+                 alt="Live Photo">
+            <br>
+            <a href="<%= user.liveCameraPic %>" download="live-camera.jpg" style="color:#007bff;">
+                ⬇️ Download Live Photo
+            </a>
+        </div>
+    <% } %>
+</div>
